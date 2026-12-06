@@ -1,116 +1,235 @@
-
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Admission Enquiry</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admission System</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
         body {
-            font-family: Arial;
-            background-color: #f2f2f2;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55, #4776a8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
         }
 
         .container {
-            width: 400px;
-            margin: 60px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
         }
 
-        h2 {
+        .header {
             text-align: center;
-            color: blue;
+            margin-bottom: 28px;
+        }
+
+        .header .icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: #1e3a5f;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #34495e;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
         }
 
         input {
-            width: 95%;
-            padding: 10px;
-            margin: 10px 0;
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d5dce5;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #4776a8;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(71, 118, 168, 0.12);
         }
 
         button {
             width: 100%;
-            padding: 12px;
-            background: blue;
-            color: white;
+            padding: 14px;
             border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1e3a5f, #4776a8);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(30, 58, 95, 0.3);
         }
 
         .result {
-            background: #e0ffe0;
-            padding: 15px;
-            margin-top: 20px;
+            margin-top: 25px;
+            padding: 22px;
+            background: #eef6ff;
+            border: 1px solid #c9e0fa;
+            border-radius: 12px;
+        }
+
+        .result h2 {
+            color: #1e3a5f;
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .result p {
+            color: #34495e;
+            padding: 9px 0;
+            border-bottom: 1px solid #d8e6f5;
+            font-size: 14px;
+        }
+
+        .result p:last-child {
+            border-bottom: none;
+        }
+
+        .result strong {
+            color: #1e3a5f;
+        }
+
+        .status {
+            color: #16834a;
+            font-weight: bold;
         }
 
         .error {
-            color: red;
-            margin-top: 15px;
+            margin-top: 20px;
+            padding: 12px;
+            background: #fff0f0;
+            color: #c0392b;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h2>Student Admission Enquiry</h2>
+        <div class="header">
+            <div class="icon">🎓</div>
+            <h1>Student Admission</h1>
+            <p>Enter your details to check your admission status</p>
+        </div>
 
-    <form action="/save" method="GET">
+        <form action="/save" method="GET">
 
-        <input type="text"
-               name="student_name"
-               placeholder="Enter Student Name"
-               required>
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" name="student_name"
+                       placeholder="Enter your full name" required>
+            </div>
 
-        <input type="email"
-               name="email"
-               placeholder="Enter Student Email"
-               required>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email address" required>
+            </div>
 
-        <input type="tel"
-               name="phone"
-               placeholder="Enter Mobile Number"
-               pattern="[0-9]{10}"
-               maxlength="10"
-               required>
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter 10-digit mobile number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
 
-        <button type="submit">Check Admission Status</button>
+            <button type="submit">Check Admission Status →</button>
 
-    </form>
+        </form>
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+        {% if result %}
+        <div class="result">
 
-    {% if result %}
+            <h2>Admission Details</h2>
 
-    <div class="result">
+            <p><strong>Student ID:</strong> {{ result.student_id }}</p>
+            <p><strong>Name:</strong> {{ result.student_name }}</p>
+            <p><strong>Email:</strong> {{ result.email }}</p>
+            <p><strong>Mobile:</strong> {{ result.phone }}</p>
+            <p><strong>Department:</strong> {{ result.department }}</p>
+            <p><strong>Course Fees:</strong> ₹{{ result.fees }}</p>
+            <p><strong>Admission Status:</strong>
+                <span class="status">{{ result.admission_status }}</span>
+            </p>
 
-        <h3>Admission Details</h3>
+        </div>
+        {% endif %}
 
-        <p><b>Student ID:</b> {{ result.student_id }}</p>
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
 
-        <p><b>Name:</b> {{ result.student_name }}</p>
-
-        <p><b>Email:</b> {{ result.email }}</p>
-
-        <p><b>Mobile:</b> {{ result.phone }}</p>
-
-        <p><b>Department:</b> {{ result.department }}</p>
-
-        <p><b>Fees:</b> ₹{{ result.fees }}</p>
-
-        <p><b>Admission Status:</b>
-            {{ result.admission_status }}
-        </p>
+        <div class="footer">
+            © 2026 Student Admission System | All Rights Reserved
+        </div>
 
     </div>
 
-    {% endif %}
-
-</div>
-
 </body>
 </html>
+```
