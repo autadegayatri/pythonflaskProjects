@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Admission Enquiry</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 60px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .result {
+            background: #e0ffe0;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Admission Enquiry</h2>
+
+    <form action="/save" method="GET">
+
+        <input type="text"
+               name="student_name"
+               placeholder="Enter Student Name"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Student Email"
+               required>
+
+        <input type="tel"
+               name="phone"
+               placeholder="Enter Mobile Number"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+        <button type="submit">Check Admission Status</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+
+    <div class="result">
+
+        <h3>Admission Details</h3>
+
+        <p><b>Student ID:</b> {{ result.student_id }}</p>
+
+        <p><b>Name:</b> {{ result.student_name }}</p>
+
+        <p><b>Email:</b> {{ result.email }}</p>
+
+        <p><b>Mobile:</b> {{ result.phone }}</p>
+
+        <p><b>Department:</b> {{ result.department }}</p>
+
+        <p><b>Fees:</b> ₹{{ result.fees }}</p>
+
+        <p><b>Admission Status:</b>
+            {{ result.admission_status }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
